@@ -496,7 +496,7 @@ final class Profile {
     // the last three from its rt_pool row, empty without one). Three rows in Game settings and the in-game panel instead of Game resolution ----
 
     /** The launcher's sizes (Prefs.WINDOWS without Original, here because the JVM test has no Prefs), largest first */
-    static final String[] SIZES = {"2560x1440", "1920x1080", "1280x720", "960x540", "848x480"};
+    static final String[] SIZES = {"2608x1200", "2560x1440", "1920x1080", "1280x720", "960x540", "848x480"};
     /** The upscaling choices, best first: the render size in percent of the output (DM_RENDER_PCT); 100 is the output itself (the upscaler only anti-aliases) */
     static final int[] RENDER_PCTS = {100, 67, 59, 50, 33};
     static final int RENDER_PCT_DEFAULT = 50;
