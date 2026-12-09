@@ -1,9 +1,13 @@
 name: Native-resolution APK
 
 on:
-  push:
-    branches: [codex/native-resolution-apk]
   workflow_dispatch:
+    inputs:
+      accept_android_sdk_licenses:
+        description: "I accept Google's Android SDK licenses for this build"
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -15,6 +19,7 @@ defaults:
 jobs:
   apk:
     name: Test and build Peanuts Native APK
+    if: github.event_name == 'workflow_dispatch' && inputs.accept_android_sdk_licenses
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -27,6 +32,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y zsh ninja-build
       - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          accept-android-sdk-licenses: ${{ inputs.accept_android_sdk_licenses && 'yes' || 'no' }}
+          packages: ''
       - name: Install Android SDK packages
         run: |
           sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
