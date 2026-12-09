@@ -190,10 +190,10 @@ public final class LauncherJvmTest {
         String[] up = r.get("render_upscale").split("\n"), gfx = r.get("render_gfx").split("\n");
         check("Resolution".equals(r.get("render_res_title")) && "Upscaling quality".equals(r.get("render_upscale_title")) && "Graphics quality".equals(r.get("render_gfx_title")), "row titles");
         String[] outs = fe.renderOutputs();
-        check(java.util.Arrays.equals(outs, new String[] {"2560x1440", "original", "1920x1080", "1280x720"}), "Resolution: from 720p up, largest first: " + java.util.Arrays.toString(outs));
+        check(java.util.Arrays.equals(outs, new String[] {"2608x1200", "2560x1440", "original", "1920x1080", "1280x720"}), "Resolution: from 720p up, largest first: " + java.util.Arrays.toString(outs));
         String[] ol = new String[outs.length];
         for (int i = 0; i < outs.length; i++) ol[i] = fe.renderOutLabel(outs[i], h, og, hv);
-        check(java.util.Arrays.equals(ol, new String[] {"1440p (heavy)", "1152p (original docked)", "1080p", "720p"}), "Resolution labels: " + java.util.Arrays.toString(ol));
+        check(java.util.Arrays.equals(ol, new String[] {"1200p (heavy)", "1440p (heavy)", "1152p (original docked)", "1080p", "720p"}), "Resolution labels: " + java.util.Arrays.toString(ol));
         String[] pl = new String[Profile.RENDER_PCTS.length];
         for (int i = 0; i < pl.length; i++) pl[i] = Profile.renderPctLabel(Profile.RENDER_PCTS[i], up, hv);
         check(java.util.Arrays.equals(pl, new String[] {"Native (heavy)", "Quality", "Balanced", "Performance", "Ultra performance"}), "Upscaling labels: " + java.util.Arrays.toString(pl));
